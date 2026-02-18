@@ -9,7 +9,12 @@ Bundler.require(*Rails.groups)
 module CodespacesTryRails
   class Application < Rails::Application
     # Initialize configuration defaults for originally generated Rails version.
-    config.load_defaults 7.1
+    config.load_defaults 8.0
+
+    # Please, add to the `ignore` list any other `lib` subdirectories that do
+    # not contain `.rb` files, or that should not be reloaded or eager loaded.
+    # Common ones are `templates`, `generators`, or `middleware`, for example.
+    config.autoload_lib(ignore: %w[assets tasks])
 
     # Configuration for the application, engines, and railties goes here.
     #
@@ -18,5 +23,8 @@ module CodespacesTryRails
     #
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
+
+    # Allow requests from GitHub Codespaces
+    config.hosts << "scaling-couscous-vpq5wxpj9w53p9jj-3000.app.github.dev"
   end
 end
